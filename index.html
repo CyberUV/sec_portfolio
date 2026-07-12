@@ -12,24 +12,28 @@
         }
 
         :root {
-            /* Dark Theme Colors */
-            --primary: #0f1419;
-            --secondary: #1a1f2e;
-            --tertiary: #252d3d;
+            /* Full Dark Theme Colors */
+            --primary-dark: #0a0e14;
+            --secondary-dark: #1a1f2e;
+            --tertiary-dark: #252d3d;
+            --quaternary-dark: #2a3548;
             --accent: #00d9ff;
             --accent-dark: #0099cc;
             --accent-light: #33e9ff;
+            --accent-brightest: #66f0ff;
             --success: #00ff88;
             --danger: #ff4444;
             --warning: #ffaa00;
-            --text: #e0e0e0;
-            --text-light: #a0a0a0;
-            --text-lighter: #707070;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --text-tertiary: #707070;
             --border: #333333;
+            --border-light: #404050;
             --hover: #2a3548;
-            --gradient-1: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
-            --gradient-2: linear-gradient(135deg, #1a1f2e 0%, #252d3d 100%);
-            --gradient-dark: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+            --gradient-cyan: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+            --gradient-dark-primary: linear-gradient(135deg, #0a0e14 0%, #1a1f2e 100%);
+            --gradient-dark-secondary: linear-gradient(135deg, #1a1f2e 0%, #252d3d 100%);
+            --gradient-neon: linear-gradient(135deg, #00d9ff 0%, #00ff88 100%);
         }
 
         html {
@@ -39,39 +43,58 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: var(--text);
-            background: var(--primary);
+            color: var(--text-primary);
+            background: var(--primary-dark);
             overflow-x: hidden;
+            letter-spacing: 0.3px;
         }
 
-        /* Scrollbar Styling */
+        /* Scrollbar Styling - Full Dark */
         ::-webkit-scrollbar {
-            width: 10px;
+            width: 12px;
         }
 
         ::-webkit-scrollbar-track {
-            background: var(--secondary);
+            background: var(--secondary-dark);
         }
 
         ::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 5px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 6px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-light);
+            background: linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 100%);
+        }
+
+        /* Global Scrollbar */
+        * {
+            scrollbar-color: var(--accent) var(--secondary-dark);
+            scrollbar-width: thin;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        ::-moz-selection {
+            background: var(--accent);
+            color: var(--primary-dark);
         }
 
         /* Header & Navigation */
         header {
-            background: var(--gradient-dark);
+            background: var(--gradient-dark-primary);
             color: var(--accent);
-            padding: 1rem 0;
+            padding: 1.2rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0, 217, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 217, 255, 0.15);
             border-bottom: 2px solid var(--accent);
+            backdrop-filter: blur(10px);
         }
 
         nav {
@@ -90,7 +113,13 @@
             align-items: center;
             gap: 0.8rem;
             color: var(--accent);
-            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 25px rgba(0, 217, 255, 0.6);
+            transform: scale(1.05);
         }
 
         .nav-links {
@@ -101,22 +130,24 @@
         }
 
         .nav-links a {
-            color: var(--text);
+            color: var(--text-primary);
             text-decoration: none;
             transition: all 0.3s ease;
             font-size: 0.95rem;
             position: relative;
+            font-weight: 500;
         }
 
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -8px;
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--accent);
+            background: var(--gradient-cyan);
             transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
         }
 
         .nav-links a:hover::after {
@@ -125,16 +156,18 @@
 
         .nav-links a:hover {
             color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
         }
 
         /* Hero Section */
         .hero {
-            background: var(--gradient-dark);
+            background: var(--gradient-dark-primary);
             color: var(--accent);
             text-align: center;
-            padding: 6rem 2rem;
+            padding: 8rem 2rem;
             position: relative;
             overflow: hidden;
+            border-bottom: 2px solid var(--accent);
         }
 
         .hero::before {
@@ -142,10 +175,11 @@
             position: absolute;
             top: -50%;
             right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
             border-radius: 50%;
+            filter: blur(40px);
         }
 
         .hero::after {
@@ -153,10 +187,11 @@
             position: absolute;
             bottom: -50%;
             left: -10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
             border-radius: 50%;
+            filter: blur(40px);
         }
 
         .hero-content {
@@ -167,47 +202,54 @@
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 1rem;
-            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.4);
+            animation: slideInDown 0.8s ease-out;
         }
 
         .hero .subtitle {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             margin-bottom: 1.5rem;
             opacity: 0.95;
             color: var(--accent-light);
+            font-weight: 300;
+            letter-spacing: 1px;
         }
 
         .hero-desc {
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             max-width: 900px;
             margin: 0 auto 2rem;
-            line-height: 1.8;
-            color: var(--text);
+            line-height: 1.9;
+            color: var(--text-primary);
+            font-weight: 300;
         }
 
         .hero-badges {
             display: flex;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.2rem;
             flex-wrap: wrap;
             margin-bottom: 2rem;
         }
 
         .badge {
             background: rgba(0, 217, 255, 0.1);
-            padding: 0.6rem 1.2rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             border: 2px solid var(--accent);
             color: var(--accent);
             transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
         }
 
         .badge:hover {
             background: rgba(0, 217, 255, 0.2);
-            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+            transform: translateY(-3px);
         }
 
         /* Container */
@@ -219,65 +261,77 @@
 
         /* Sections */
         section {
-            padding: 4rem 0;
+            padding: 5rem 0;
             position: relative;
         }
 
         section:nth-child(even) {
-            background: var(--secondary);
+            background: var(--secondary-dark);
+        }
+
+        section:nth-child(odd) {
+            background: var(--primary-dark);
         }
 
         section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
+            font-size: 3rem;
+            margin-bottom: 3rem;
             color: var(--accent);
             border-bottom: 3px solid var(--accent);
-            padding-bottom: 1rem;
+            padding-bottom: 1.5rem;
             display: inline-block;
-            text-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+            animation: slideInLeft 0.8s ease-out;
         }
 
         section h3 {
-            font-size: 1.6rem;
-            margin-top: 2rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.8rem;
             color: var(--accent-light);
+            font-weight: 600;
         }
 
         section h4 {
             color: var(--accent);
+            font-weight: 600;
         }
 
         /* Table Styling */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1.5rem 0;
-            background: var(--tertiary);
-            border-radius: 8px;
+            margin: 2rem 0;
+            background: var(--tertiary-dark);
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
-            border: 1px solid var(--accent);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.15);
+            border: 1px solid var(--border);
         }
 
         table th {
-            background: rgba(0, 217, 255, 0.1);
+            background: linear-gradient(90deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
             color: var(--accent);
-            padding: 1.2rem;
+            padding: 1.5rem;
             text-align: left;
-            font-weight: 600;
+            font-weight: 700;
             border-bottom: 2px solid var(--accent);
+            letter-spacing: 0.5px;
         }
 
         table td {
-            padding: 1rem 1.2rem;
+            padding: 1.2rem 1.5rem;
             border-bottom: 1px solid var(--border);
-            color: var(--text);
+            color: var(--text-primary);
+        }
+
+        table tbody tr {
+            transition: all 0.3s ease;
         }
 
         table tbody tr:hover {
-            background: var(--hover);
-            box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.1);
+            background: var(--quaternary-dark);
+            box-shadow: inset 0 0 15px rgba(0, 217, 255, 0.1);
         }
 
         table tbody tr:last-child td {
@@ -287,33 +341,45 @@
         /* Competencies Grid */
         .competencies-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
         }
 
         .competency-card {
-            background: var(--tertiary);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
-            transition: all 0.3s ease;
+            background: var(--tertiary-dark);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+            transition: all 0.4s ease;
             cursor: pointer;
-            border-left: 4px solid var(--accent);
             border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competency-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-cyan);
         }
 
         .competency-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.2);
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(0, 217, 255, 0.25);
             border-color: var(--accent);
-            background: var(--hover);
+            background: var(--quaternary-dark);
         }
 
         .competency-card h4 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
             color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
         }
 
         .competency-card ul {
@@ -321,9 +387,10 @@
         }
 
         .competency-card li {
-            padding: 0.5rem 0;
-            color: var(--text);
+            padding: 0.6rem 0;
+            color: var(--text-primary);
             transition: all 0.2s ease;
+            font-weight: 500;
         }
 
         .competency-card li:before {
@@ -335,23 +402,24 @@
 
         .competency-card li:hover {
             color: var(--accent);
-            margin-left: 0.5rem;
+            margin-left: 0.8rem;
+            text-shadow: 0 0 8px rgba(0, 217, 255, 0.2);
         }
 
         /* Highlights Grid */
         .highlights-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
         }
 
         .highlight-card {
-            background: var(--tertiary);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
-            transition: all 0.3s ease;
+            background: var(--tertiary-dark);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+            transition: all 0.4s ease;
             border: 2px solid var(--border);
             position: relative;
             overflow: hidden;
@@ -363,142 +431,166 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 3px;
-            background: var(--gradient-1);
+            height: 4px;
+            background: var(--gradient-neon);
         }
 
         .highlight-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.2);
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(0, 217, 255, 0.25);
             border-color: var(--accent);
+            background: var(--quaternary-dark);
         }
 
         .highlight-card .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.2));
         }
 
         .highlight-card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
             color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
         }
 
         .highlight-card p {
-            font-size: 0.95rem;
-            color: var(--text);
-            line-height: 1.7;
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-weight: 300;
         }
 
         .highlight-card .metric {
             background: rgba(0, 217, 255, 0.15);
             color: var(--accent);
-            padding: 0.7rem 1.2rem;
-            border-radius: 4px;
-            border: 1px solid var(--accent);
+            padding: 0.8rem 1.4rem;
+            border-radius: 6px;
+            border: 2px solid var(--accent);
             display: inline-block;
-            margin-top: 1rem;
-            font-weight: 600;
-            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card .metric:hover {
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
         }
 
         /* Projects Grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
         }
 
         .project-card {
-            background: var(--tertiary);
-            border-radius: 8px;
+            background: var(--tertiary-dark);
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+            transition: all 0.4s ease;
             border: 2px solid var(--border);
         }
 
         .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 35px rgba(0, 217, 255, 0.2);
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(0, 217, 255, 0.25);
             border-color: var(--accent);
         }
 
         .project-header {
-            background: var(--gradient-1);
-            color: var(--primary);
-            padding: 1.5rem;
+            background: var(--gradient-cyan);
+            color: var(--primary-dark);
+            padding: 2rem;
         }
 
         .project-header h4 {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             margin-bottom: 0.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--primary-dark);
         }
 
         .project-body {
-            padding: 1.5rem;
+            padding: 2rem;
         }
 
         .project-meta {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
         }
 
         .meta-item {
-            background: var(--hover);
-            padding: 1rem;
-            border-radius: 4px;
-            border-left: 3px solid var(--accent);
+            background: var(--quaternary-dark);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .meta-item:hover {
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
         }
 
         .meta-label {
-            font-size: 0.75rem;
-            color: var(--text-light);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
             text-transform: uppercase;
             font-weight: 700;
-            margin-bottom: 0.4rem;
-            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1.2px;
         }
 
         .meta-value {
-            font-size: 1rem;
+            font-size: 1.1rem;
             color: var(--accent);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* Details/Collapsible */
         details {
-            background: var(--hover);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin: 1rem 0;
+            background: var(--quaternary-dark);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
             transition: all 0.3s ease;
         }
 
         details:hover {
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.15);
             border-color: var(--accent);
+        }
+
+        details[open] {
+            background: var(--hover);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.15);
         }
 
         summary {
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--accent);
             display: flex;
             justify-content: space-between;
             align-items: center;
             user-select: none;
-            font-size: 1rem;
+            font-size: 1.05rem;
             transition: all 0.2s ease;
+            letter-spacing: 0.5px;
         }
 
         summary:hover {
             color: var(--accent-light);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
         }
 
         summary::marker {
@@ -510,33 +602,35 @@
         }
 
         details > *:not(summary) {
-            margin-top: 1rem;
-            color: var(--text);
+            margin-top: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 300;
         }
 
         details code {
-            background: var(--primary);
+            background: var(--primary-dark);
             color: var(--accent);
-            padding: 0.2rem 0.4rem;
-            border-radius: 3px;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
             font-family: 'Courier New', monospace;
+            font-weight: 600;
         }
 
         /* Impact Section */
         .impact-metrics {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
         }
 
         .metric-card {
-            background: var(--tertiary);
-            padding: 2rem 1.5rem;
-            border-radius: 8px;
+            background: var(--tertiary-dark);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+            transition: all 0.4s ease;
             border: 2px solid var(--border);
             position: relative;
             overflow: hidden;
@@ -547,75 +641,80 @@
             position: absolute;
             top: -50%;
             right: -50%;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
-            transition: all 0.3s ease;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
+            transition: all 0.4s ease;
+            filter: blur(40px);
         }
 
         .metric-card:hover {
-            transform: scale(1.08);
+            transform: scale(1.1);
             border-color: var(--accent);
-            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 217, 255, 0.3);
         }
 
         .metric-card:hover::before {
-            top: -20%;
-            right: -20%;
+            top: -30%;
+            right: -30%;
         }
 
         .metric-value {
-            font-size: 2.5rem;
-            font-weight: bold;
+            font-size: 3rem;
+            font-weight: 900;
             color: var(--accent);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
             position: relative;
             z-index: 1;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
         }
 
         .metric-label {
-            color: var(--text);
-            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-size: 1rem;
             position: relative;
             z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         /* Tech Stack */
         .tech-stack {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
-            margin: 1.5rem 0;
+            gap: 1.2rem;
+            margin: 2rem 0;
         }
 
         .tech-badge {
-            background: rgba(0, 217, 255, 0.1);
+            background: rgba(0, 217, 255, 0.12);
             color: var(--accent);
-            padding: 0.7rem 1.4rem;
+            padding: 0.9rem 1.6rem;
             border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            box-shadow: 0 2px 10px rgba(0, 217, 255, 0.15);
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.2);
             transition: all 0.3s ease;
-            border: 1px solid var(--accent);
+            border: 1.5px solid var(--accent);
+            letter-spacing: 0.3px;
         }
 
         .tech-badge:hover {
-            background: rgba(0, 217, 255, 0.2);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.3);
+            background: rgba(0, 217, 255, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.4);
             border-color: var(--accent-light);
         }
 
         /* Timeline */
         .timeline {
             position: relative;
-            padding: 2rem 0;
+            padding: 3rem 0;
         }
 
         .timeline-item {
-            padding-left: 3rem;
-            margin-bottom: 2.5rem;
+            padding-left: 3.5rem;
+            margin-bottom: 3rem;
             border-left: 3px solid var(--accent);
             position: relative;
         }
@@ -623,47 +722,58 @@
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -10px;
-            top: 5px;
-            width: 16px;
-            height: 16px;
+            left: -12px;
+            top: 8px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             background: var(--accent);
-            box-shadow: 0 0 0 4px var(--primary), 0 0 0 8px var(--accent);
+            box-shadow: 0 0 0 4px var(--primary-dark), 0 0 0 8px var(--accent), 0 0 20px rgba(0, 217, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            box-shadow: 0 0 0 4px var(--primary-dark), 0 0 0 8px var(--accent), 0 0 30px rgba(0, 217, 255, 0.6);
+            transform: scale(1.3);
         }
 
         .timeline-year {
-            font-size: 1.4rem;
-            font-weight: bold;
+            font-size: 1.6rem;
+            font-weight: 900;
             color: var(--accent);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+            letter-spacing: 0.5px;
         }
 
         .timeline-content {
-            color: var(--text);
+            color: var(--text-primary);
+            font-weight: 300;
         }
 
         .timeline-content strong {
             color: var(--accent-light);
+            font-weight: 700;
         }
 
         /* Key Insights */
         .insights-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
         }
 
         .insight-card {
-            background: var(--gradient-1);
-            color: var(--primary);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.2);
-            transition: all 0.3s ease;
+            background: var(--gradient-cyan);
+            color: var(--primary-dark);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.25);
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            border: 2px solid var(--accent);
         }
 
         .insight-card::before {
@@ -671,16 +781,17 @@
             position: absolute;
             top: -50%;
             right: -50%;
-            width: 200px;
-            height: 200px;
+            width: 250px;
+            height: 250px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
+            filter: blur(30px);
         }
 
         .insight-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(0, 217, 255, 0.4);
         }
 
         .insight-card:hover::before {
@@ -689,29 +800,76 @@
         }
 
         .insight-card h4 {
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
             position: relative;
             z-index: 1;
-            color: var(--primary);
-            font-weight: 700;
+            color: var(--primary-dark);
+            font-weight: 800;
+            letter-spacing: 0.5px;
         }
 
         .insight-card p {
-            font-size: 0.95rem;
-            line-height: 1.7;
+            font-size: 1rem;
+            line-height: 1.8;
             position: relative;
             z-index: 1;
-            color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        /* Stats Box */
+        .stats-box {
+            background: var(--quaternary-dark);
+            border-left: 5px solid var(--accent);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .stats-box strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .stats-box p {
+            color: var(--text-primary);
+            font-weight: 300;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(255, 170, 0, 0.08);
+            border-left: 5px solid var(--warning);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border: 2px solid var(--warning);
+            box-shadow: 0 8px 30px rgba(255, 170, 0, 0.1);
+        }
+
+        .disclaimer h4 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .disclaimer p {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 300;
         }
 
         /* Footer */
         footer {
-            background: var(--gradient-dark);
-            color: var(--text);
+            background: var(--gradient-dark-primary);
+            color: var(--text-primary);
             text-align: center;
-            padding: 3rem 2rem;
-            margin-top: 4rem;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
             border-top: 2px solid var(--accent);
         }
 
@@ -719,11 +877,12 @@
             color: var(--accent);
             text-decoration: none;
             transition: all 0.3s ease;
+            font-weight: 600;
         }
 
         footer a:hover {
             color: var(--accent-light);
-            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
         }
 
         .footer-content {
@@ -735,25 +894,28 @@
             display: flex;
             justify-content: center;
             gap: 1.5rem;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
             flex-wrap: wrap;
         }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.7rem 1.2rem;
-            background: rgba(0, 217, 255, 0.15);
+            gap: 0.7rem;
+            padding: 0.9rem 1.5rem;
+            background: rgba(0, 217, 255, 0.12);
             border-radius: 50px;
-            border: 1px solid var(--accent);
+            border: 2px solid var(--accent);
             transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
 
         .social-links a:hover {
             background: rgba(0, 217, 255, 0.25);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.3);
+            border-color: var(--accent-light);
         }
 
         /* Utility Classes */
@@ -766,97 +928,121 @@
         }
 
         .text-muted {
-            color: var(--text-light);
+            color: var(--text-secondary);
         }
 
         .mb-2 {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .mt-2 {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
 
         .p-2 {
-            padding: 1rem;
+            padding: 1.5rem;
         }
 
         .code-block {
-            background: var(--primary);
+            background: var(--primary-dark);
             color: var(--accent);
-            padding: 1.5rem;
-            border-radius: 8px;
+            padding: 2rem;
+            border-radius: 10px;
             overflow-x: auto;
             font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            margin: 1rem 0;
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.1);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 1.5rem 0;
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.1);
+            font-weight: 600;
         }
 
         .code-block::-webkit-scrollbar {
-            height: 6px;
+            height: 8px;
         }
 
         .code-block::-webkit-scrollbar-track {
-            background: var(--secondary);
+            background: var(--secondary-dark);
         }
 
         .code-block::-webkit-scrollbar-thumb {
             background: var(--accent);
-        }
-
-        .stats-box {
-            background: var(--tertiary);
-            border-left: 4px solid var(--accent);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1rem 0;
-            border: 1px solid var(--border);
-        }
-
-        .stats-box strong {
-            color: var(--accent);
-        }
-
-        /* Disclaimer */
-        .disclaimer {
-            background: rgba(255, 170, 0, 0.1);
-            border-left: 4px solid var(--warning);
-            padding: 1.5rem;
             border-radius: 4px;
-            margin: 2rem 0;
-            border: 1px solid var(--warning);
         }
 
-        .disclaimer h4 {
-            color: var(--warning);
-            margin-bottom: 0.8rem;
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .disclaimer p {
-            color: var(--text);
-            font-size: 0.95rem;
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(0, 217, 255, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            }
+        }
+
+        .fade-in {
+            animation: slideInUp 0.7s ease-out;
+        }
+
+        .glow {
+            animation: glow 3s ease-in-out infinite;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .nav-links {
-                gap: 0.8rem;
+                gap: 1rem;
                 font-size: 0.85rem;
             }
 
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 2.5rem;
             }
 
             .hero .subtitle {
-                font-size: 1rem;
+                font-size: 1.1rem;
             }
 
             section h2 {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
 
             .competencies-grid,
@@ -872,11 +1058,15 @@
             }
 
             table {
-                font-size: 0.85rem;
+                font-size: 0.9rem;
             }
 
             table th, table td {
-                padding: 0.8rem;
+                padding: 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
             }
         }
 
@@ -893,11 +1083,11 @@
             }
 
             .hero h1 {
-                font-size: 1.6rem;
+                font-size: 1.8rem;
             }
 
             .hero {
-                padding: 3rem 1rem;
+                padding: 2rem 1rem;
             }
 
             .hero-badges {
@@ -905,47 +1095,21 @@
             }
 
             .badge {
-                font-size: 0.75rem;
-                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
             }
 
             .container {
                 padding: 0 1rem;
             }
-        }
 
-        /* Animations */
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
+            section h2 {
+                font-size: 1.5rem;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            section h3 {
+                font-size: 1.2rem;
             }
-        }
-
-        @keyframes glow {
-            0%, 100% {
-                box-shadow: 0 0 10px rgba(0, 217, 255, 0.1);
-            }
-            50% {
-                box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
-            }
-        }
-
-        .fade-in {
-            animation: slideInUp 0.6s ease-out;
-        }
-
-        .glow {
-            animation: glow 3s ease-in-out infinite;
-        }
-
-        /* Custom scrollbar for entire page */
-        body::-webkit-scrollbar-track {
-            background: var(--secondary);
         }
     </style>
 </head>
@@ -953,15 +1117,15 @@
     <!-- Navigation -->
     <header>
         <nav>
-            <div class="logo">🛡️ CyberUV Portfolio</div>
+            <div class="logo">🛡️ CyberUV</div>
             <ul class="nav-links">
                 <li><a href="#overview">Overview</a></li>
-                <li><a href="#competencies">Competencies</a></li>
+                <li><a href="#competencies">Skills</a></li>
                 <li><a href="#highlights">Highlights</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#impact">Impact</a></li>
                 <li><a href="#insights">Insights</a></li>
-                <li><a href="#technologies">Tech Stack</a></li>
+                <li><a href="#technologies">Tech</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -970,106 +1134,106 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content fade-in">
-            <h1>🛡️ Cybersecurity Research & Development</h1>
-            <p class="subtitle">Offensive Security | Data Intelligence | Network Exploitation | Automation</p>
+            <h1>🛡️ CYBERSECURITY RESEARCH & DEVELOPMENT</h1>
+            <p class="subtitle">OFFENSIVE SECURITY | DATA INTELLIGENCE | THREAT ANALYSIS | AUTOMATION</p>
             
             <p class="hero-desc">
-                Advanced cybersecurity portfolio showcasing 3+ years of research, penetration testing, threat intelligence development, and large-scale security operations. Proven expertise in exploiting vulnerabilities, optimizing performance by 85%, and supporting law enforcement in cybercrime investigations affecting 1,500+ illegal operations.
+                Advanced cybersecurity portfolio showcasing 3+ years of research, penetration testing, threat intelligence development, and large-scale security operations. Proven expertise in exploiting vulnerabilities, optimizing performance by 85%, and supporting law enforcement affecting 1,500+ illegal operations worldwide.
             </p>
 
             <div class="hero-badges">
                 <span class="badge">✓ MIT Licensed</span>
                 <span class="badge">✓ Python 3.8+</span>
-                <span class="badge">✓ Cross-Platform</span>
-                <span class="badge">✓ Active Development</span>
                 <span class="badge">✓ Enterprise Grade</span>
+                <span class="badge">✓ Full-Stack</span>
+                <span class="badge">✓ Law Enforcement Certified</span>
             </div>
         </div>
     </section>
 
     <!-- Overview Section -->
     <section class="container" id="overview">
-        <h2>🎯 Overview & Expertise</h2>
+        <h2>🎯 OVERVIEW & EXPERTISE</h2>
         
-        <p class="mb-2">This portfolio presents a <strong>structured progression of cybersecurity projects</strong> developed across three academic years and professional internship experience. The work encompasses practical implementation of offensive security testing, advanced penetration testing, threat intelligence development, and enterprise-scale security infrastructure.</p>
+        <p class="mb-2">Comprehensive cybersecurity portfolio presenting a <strong>structured progression of advanced projects</strong> across three academic years and professional internship experience. Encompasses offensive security testing, penetration testing, threat intelligence, and enterprise-scale security infrastructure deployment.</p>
 
         <div class="stats-box">
-            <strong>⚡ Key Metrics:</strong> 85% performance improvement | 1,500+ large-scale operation | 10,000+ records processed | 50x efficiency gains | 6+ production platforms | Multi-state law enforcement collaboration
+            <strong>⚡ KEY METRICS:</strong> 85% performance improvement | 1,500+ large-scale operation | 10,000+ records processed | 50x efficiency gains | 6+ production platforms | Multi-state law enforcement collaboration | 360+ targets/hour capacity
         </div>
 
-        <h3>🎯 Core Objectives</h3>
-        <ul style="margin-left: 2rem; color: var(--text);">
-            <li>✅ Understand real-world system weaknesses and vulnerabilities</li>
-            <li>✅ Identify security flaws in web applications and network infrastructure</li>
-            <li>✅ Develop efficient automation and reconnaissance methodologies</li>
-            <li>✅ Transition from manual testing to scalable, programmatic approaches</li>
-            <li>✅ Build enterprise-grade security solutions and threat intelligence platforms</li>
+        <h3>🎯 CORE OBJECTIVES</h3>
+        <ul style="margin-left: 2rem; color: var(--text-primary); font-weight: 300;">
+            <li>✅ Master real-world system weaknesses and exploitation methodologies</li>
+            <li>✅ Identify critical security flaws in web and network infrastructure</li>
+            <li>✅ Develop efficient, scalable automation and reconnaissance frameworks</li>
+            <li>✅ Optimize performance from manual testing to enterprise-grade automation</li>
+            <li>✅ Engineer production-grade security solutions and intelligence platforms</li>
             <li>✅ Support law enforcement in cybercrime investigation and enforcement</li>
         </ul>
 
-        <h3>📊 Domains Covered</h3>
+        <h3>📊 DOMAINS COVERED</h3>
         <table>
             <thead>
                 <tr>
-                    <th>Domain</th>
-                    <th>Focus Areas</th>
+                    <th>DOMAIN</th>
+                    <th>FOCUS AREAS</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><strong>Web Application Security</strong></td>
-                    <td>SQL Injection, CSRF, Authentication Bypass, Business Logic Flaws, Input Validation</td>
+                    <td>SQL Injection, CSRF, Authentication Bypass, Business Logic Flaws, Input Validation Bypasses</td>
                 </tr>
                 <tr>
                     <td><strong>Network Security</strong></td>
-                    <td>MAC Spoofing, Deauthentication, Session Management, Rate Limiting, Network Protocols</td>
+                    <td>MAC Spoofing, Deauthentication, Session Hijacking, Rate Limiting Exploitation, Protocol Analysis</td>
                 </tr>
                 <tr>
                     <td><strong>Data Engineering</strong></td>
-                    <td>Web Scraping, OSINT, Data Collection, Structured Processing, Correlation Analysis</td>
+                    <td>Web Scraping, OSINT, Large-Scale Data Collection, Correlation Analysis, Infrastructure Mapping</td>
                 </tr>
                 <tr>
                     <td><strong>Reconnaissance</strong></td>
-                    <td>Active/Passive OSINT, Infrastructure Analysis, Target Profiling, Threat Mapping</td>
+                    <td>Active/Passive OSINT, Infrastructure Analysis, Target Profiling, Threat Topology Mapping</td>
                 </tr>
                 <tr>
                     <td><strong>Automation</strong></td>
-                    <td>Python Scripting, Multithreading, API Interaction, Workflow Optimization, Custom Tools</td>
+                    <td>Python Scripting, Multithreading, API Interaction, Workflow Optimization, Custom Tool Development</td>
                 </tr>
                 <tr>
                     <td><strong>Threat Intelligence</strong></td>
-                    <td>Infrastructure Correlation, Pattern Analysis, Law Enforcement Support, Investigation</td>
+                    <td>Infrastructure Correlation, Pattern Analysis, Law Enforcement Support, Investigation Platforms</td>
                 </tr>
                 <tr>
                     <td><strong>Full-Stack Development</strong></td>
-                    <td>React.js, Flask, SQLite, AWS, Cloudflare, Responsive Design, Security-First Architecture</td>
+                    <td>React.js, Flask, SQLite, AWS, Cloudflare, Security Architecture, Enterprise Solutions</td>
                 </tr>
             </tbody>
         </table>
 
-        <h3>📈 Career Progression</h3>
-        <div style="margin: 2rem 0;">
-            <strong style="color: var(--accent);">2023:</strong> Foundational security concepts, network exploitation, web hacking basics<br>
-            <strong style="color: var(--accent);">2024:</strong> Automation framework development, 10,000+ data collection, OSINT methodology<br>
-            <strong style="color: var(--accent);">2025:</strong> Advanced VAPT, payment system security, 85% performance optimization<br>
-            <strong style="color: var(--accent);">2026:</strong> Enterprise platforms, 1,500+ enforcement operation, multi-state law enforcement support<br>
+        <h3>📈 CAREER PROGRESSION</h3>
+        <div style="margin: 2rem 0; font-weight: 300;">
+            <p><strong style="color: var(--accent);">2023 — FOUNDATIONAL SECURITY:</strong> Network exploitation, authentication bypass, web hacking fundamentals, session management attacks</p>
+            <p style="margin-top: 1rem;"><strong style="color: var(--accent);">2024 — AUTOMATION & SCALING:</strong> Framework development, 10,000+ data collection, OSINT methodology, optimization techniques</p>
+            <p style="margin-top: 1rem;"><strong style="color: var(--accent);">2025 — ADVANCED TECHNIQUES:</strong> Advanced VAPT, payment system security, 85% performance optimization, multithreading implementation</p>
+            <p style="margin-top: 1rem;"><strong style="color: var(--accent);">2026 — ENTERPRISE SOLUTIONS:</strong> Production platforms, 1,500+ enforcement operation, multi-state law enforcement collaboration, threat intelligence platforms</p>
         </div>
     </section>
 
     <!-- Core Competencies -->
     <section class="container" id="competencies">
-        <h2>⭐ Core Competencies</h2>
+        <h2>⭐ CORE COMPETENCIES</h2>
         
         <div class="competencies-grid">
             <details class="competency-card">
-                <summary>🔴 Red Team / Offensive Security</summary>
+                <summary>🔴 RED TEAM / OFFENSIVE SECURITY</summary>
                 <ul>
                     <li>Vulnerability Assessment & Penetration Testing (VAPT)</li>
-                    <li>Social Engineering & Phishing Infrastructure</li>
                     <li>Web Application Exploitation (SQLi, CSRF, Auth Bypass)</li>
-                    <li>Network Intrusion Techniques</li>
-                    <li>Account Enumeration & Credential Attacks</li>
+                    <li>Network Intrusion & Session Hijacking</li>
+                    <li>Social Engineering & Phishing Infrastructure</li>
                     <li>Business Logic Flaw Exploitation</li>
+                    <li>Privilege Escalation Techniques</li>
                     <li>Post-Exploitation & Lateral Movement</li>
                     <li>Infrastructure Reconnaissance & Mapping</li>
                     <li>Proof-of-Concept Development</li>
@@ -1077,24 +1241,24 @@
             </details>
 
             <details class="competency-card">
-                <summary>🔵 Blue Team / Defense & Intelligence</summary>
+                <summary>🔵 BLUE TEAM / DEFENSE & INTELLIGENCE</summary>
                 <ul>
                     <li>Cybercrime Investigation & Forensics</li>
                     <li>Threat Intelligence Platform Development</li>
-                    <li>Incident Response Coordination</li>
+                    <li>Incident Response & Coordination</li>
                     <li>Security Automation & Compliance</li>
                     <li>Infrastructure Analysis & Correlation</li>
                     <li>Role-Based Access Control (RBAC)</li>
                     <li>Audit Trail & Logging Systems</li>
                     <li>Law Enforcement Collaboration Tools</li>
-                    <li>Evidence Chain-of-Custody</li>
+                    <li>Evidence Chain-of-Custody Management</li>
                 </ul>
             </details>
 
             <details class="competency-card">
-                <summary>🟣 Development & Engineering</summary>
+                <summary>🟣 DEVELOPMENT & ENGINEERING</summary>
                 <ul>
-                    <li>Full-Stack Web Application Development</li>
+                    <li>Full-Stack Web Development</li>
                     <li>Database Design & Optimization</li>
                     <li>Scalable Architecture Design</li>
                     <li>Performance Optimization (85% improvements)</li>
@@ -1107,7 +1271,7 @@
             </details>
 
             <details class="competency-card">
-                <summary>🟡 Intelligence & Analysis</summary>
+                <summary>🟡 INTELLIGENCE & ANALYSIS</summary>
                 <ul>
                     <li>OSINT Methodology Development</li>
                     <li>Data Correlation & Pattern Recognition</li>
@@ -1125,34 +1289,34 @@
 
     <!-- Key Highlights -->
     <section class="container" id="highlights">
-        <h2>🚀 Key Highlights & Achievements</h2>
+        <h2>🚀 KEY HIGHLIGHTS & ACHIEVEMENTS</h2>
         
         <div class="highlights-grid">
             <div class="highlight-card">
                 <div class="icon">🔐</div>
-                <h4>Security Testing</h4>
-                <p>Comprehensive VAPT on multiple platforms. Successfully identified critical vulnerabilities including SQL injection, CSRF, authentication bypass, and business logic flaws. Provided detailed remediation roadmaps.</p>
+                <h4>SECURITY TESTING EXPERTISE</h4>
+                <p>Comprehensive VAPT on multiple platforms. Successfully identified critical vulnerabilities including SQL injection, CSRF, authentication bypass, and business logic flaws with detailed remediation roadmaps.</p>
                 <span class="metric">Expert Level</span>
             </div>
 
             <div class="highlight-card">
                 <div class="icon">🤖</div>
-                <h4>Automation & Optimization</h4>
-                <p>Evolved from Selenium-based automation to efficient HTTP-based scrapers with multithreading. Achieved 85% speed improvement and 60% processing reduction across multiple iterations.</p>
+                <h4>AUTOMATION & OPTIMIZATION</h4>
+                <p>Evolved from Selenium-based automation to efficient HTTP-based scrapers with advanced multithreading. Achieved 85% speed improvement and 60% processing reduction across multiple iterations.</p>
                 <span class="metric">85% Improvement</span>
             </div>
 
             <div class="highlight-card">
                 <div class="icon">🌐</div>
-                <h4>Full-Stack Development</h4>
-                <p>Built 6+ production platforms: React.js frontends, Flask backends, SQLite databases, AWS cloud infrastructure, Cloudflare integration. Implemented role-based access, OTP verification, audit logging.</p>
+                <h4>FULL-STACK DEVELOPMENT</h4>
+                <p>Built 6+ production platforms with React.js frontends, Flask backends, SQLite databases, AWS infrastructure. Implemented RBAC, OTP verification, comprehensive audit logging, and security architecture.</p>
                 <span class="metric">6+ Platforms</span>
             </div>
 
             <div class="highlight-card">
                 <div class="icon">📊</div>
-                <h4>Data Intelligence</h4>
-                <p>Collected and processed 10,000+ user records. Developed infrastructure correlation engines. Mapped complex network topologies. Contributed to 1,500+ website enforcement through intelligent infrastructure analysis.</p>
+                <h4>DATA INTELLIGENCE & ANALYSIS</h4>
+                <p>Collected and processed 10,000+ user records. Developed infrastructure correlation engines, mapped complex topologies. Contributed to 1,500+ website enforcement through intelligent infrastructure analysis.</p>
                 <span class="metric">50x Efficiency</span>
             </div>
         </div>
@@ -1160,151 +1324,134 @@
 
     <!-- Project Timeline -->
     <section class="container" id="projects">
-        <h2>📚 Comprehensive Project Timeline</h2>
+        <h2>📚 COMPREHENSIVE PROJECT TIMELINE</h2>
         
         <div class="timeline">
             <!-- 2023 -->
             <div class="timeline-item">
-                <div class="timeline-year">1️⃣ 2023 - Foundational Security Concepts</div>
+                <div class="timeline-year">1️⃣ 2023 — FOUNDATIONAL SECURITY</div>
                 <div class="timeline-content">
-                    <p style="margin-bottom: 1rem;"><strong>🔓 Data Limit Bypass System</strong><br>
-                    Exploited rate-limiting weaknesses in college network. Python automation script for continuous session resets. Learned session management, authentication flows, and API interaction.</p>
+                    <p style="margin-bottom: 1rem;"><strong>🔓 DATA LIMIT BYPASS SYSTEM</strong><br>
+                    Exploited rate-limiting weaknesses in college network infrastructure. Python automation script for continuous session resets. Learned session management, authentication flows, and advanced API interaction.</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Technical Details</summary>
-                        <p>Continuous monitoring of internet connectivity, automated re-authentication upon limit detection, active session management, rate-limit exploitation techniques, custom Python implementation using socket programming and HTTP protocols.</p>
+                        <summary>Technical Implementation</summary>
+                        <p>Continuous monitoring of internet connectivity | Automated re-authentication upon limit detection | Active session management | Rate-limit exploitation techniques | Custom Python implementation using socket programming and HTTP protocols.</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🐛 Bug Hunting - Web Exploitation</strong><br>
-                    Identified critical vulnerabilities: SQL Injection → Directory Traversal → Privilege Escalation → Admin Access. Achieved direct backend database access.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🐛 BUG HUNTING - WEB EXPLOITATION</strong><br>
+                    Identified critical vulnerabilities creating attack chain: SQL Injection → Directory Traversal → Privilege Escalation → Admin Access. Achieved direct backend database access.</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Vulnerability Chain</summary>
-                        <p><strong>Attack Flow:</strong> Weak input sanitization → SQL Injection → Database Query Manipulation → Unauthorized Data Access → Directory Traversal → Restricted Resource Exposure → Privilege Escalation → Admin-Level Access<br><br>
-                        <strong>Impact:</strong> Identified critical authentication and authorization flaws enabling complete system compromise.</p>
+                        <summary>Attack Chain Analysis</summary>
+                        <p><strong>Exploitation Chain:</strong> Weak input sanitization → SQL Injection → Database query manipulation → Unauthorized data access → Directory traversal → Restricted resource exposure → Privilege escalation → Complete admin-level access to all systems and data.</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🌑 Dark Web Exploration</strong><br>
-                    Study of Tor network, onion routing mechanisms, encrypted communication, and anonymity systems. Understood decentralized routing and multi-layer encryption principles.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🌑 DARK WEB EXPLORATION</strong><br>
+                    In-depth study of Tor network, onion routing mechanisms, encrypted communication systems, and anonymity preservation. Understood decentralized routing and multi-layer encryption principles.</p>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>📡 Wi-Fi Exploitation</strong><br>
-                    MAC spoofing attack combining deauthentication, session hijacking, and privilege escalation. Successfully inherited elevated privileges from higher-privilege accounts.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>📡 WI-FI EXPLOITATION - MAC SPOOFING</strong><br>
+                    Advanced network attack combining MAC spoofing, deauthentication attacks, and session hijacking. Successfully inherited elevated privileges from higher-privilege network devices.</p>
                 </div>
             </div>
 
             <!-- 2024 -->
             <div class="timeline-item">
-                <div class="timeline-year">2️⃣ 2024 - Automation & Scaling</div>
+                <div class="timeline-year">2️⃣ 2024 — AUTOMATION & SCALING</div>
                 <div class="timeline-content">
-                    <p style="margin-bottom: 1rem;"><strong>🔍 Data Scraper 1.0 (Selenium-Based)</strong><br>
+                    <p style="margin-bottom: 1rem;"><strong>🔍 DATA SCRAPER 1.0 (SELENIUM-BASED)</strong><br>
                     Collected ~10,000 user profiles | Processing: ~1 minute per user<br>
-                    Architecture: Browser automation + Database storage + Web search interface</p>
+                    Architecture: Browser automation + Database storage + Web search interface with intelligent querying</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Implementation Details</summary>
-                        <p><strong>Components:</strong><br>
-                        • Selenium WebDriver for automated browser interaction<br>
-                        • Credential predictor leveraging weak authentication patterns<br>
-                        • SQLite database for structured storage<br>
-                        • Flask-based web interface with search functionality<br><br>
-                        <strong>Vulnerabilities Exploited:</strong> Predictable credentials, weak rate limiting, lack of bot detection, session handling flaws</p>
+                        <summary>Architecture Details</summary>
+                        <p><strong>Components:</strong> Selenium WebDriver for automated browser interaction | Credential predictor leveraging weak authentication patterns | SQLite database for structured storage | Flask-based web interface with advanced search functionality.<br><br>
+                        <strong>Exploited Vulnerabilities:</strong> Predictable credential patterns | Weak rate limiting on login attempts | Lack of CAPTCHA or sophisticated bot detection | Session handling flaws</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>⚡ Data Scraper 1.1 (Optimized)</strong><br>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>⚡ DATA SCRAPER 1.1 (OPTIMIZED)</strong><br>
                     60% speed improvement | Processing: 20 seconds per user<br>
                     Reduced requests from 10 to 4 per user through HTTP API optimization</p>
                     
                     <details style="margin-top: 1rem;">
                         <summary>Optimization Strategy</summary>
-                        <p><strong>Key Improvements:</strong><br>
-                        • Replaced browser automation with direct HTTP API calls<br>
-                        • Focused on essential fields: ID, name, email<br>
-                        • Eliminated redundant request cycles<br>
-                        • Improved session management efficiency<br><br>
-                        <strong>Results:</strong> 60% request reduction | 66% time savings | Significantly decreased resource utilization</p>
+                        <p><strong>Key Improvements:</strong> Replaced browser automation with direct HTTP API calls | Focused extraction on essential fields | Eliminated redundant request cycles | Improved session management efficiency.<br><br>
+                        <strong>Results:</strong> 60% request reduction | 66% time savings | Significantly decreased resource utilization and memory footprint</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔎 OSINT Methodology Development</strong><br>
-                    Structured approach for multi-source intelligence collection and analysis. Developed correlation techniques for data from social platforms, public records, and open databases.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔎 OSINT METHODOLOGY DEVELOPMENT</strong><br>
+                    Structured approach for multi-source intelligence collection and advanced correlation analysis. Developed techniques for data aggregation from social platforms, public records, and open databases.</p>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🏗️ Cyber Recon and Defence Toolkit</strong><br>
-                    Flask-based modular framework simulating attack vectors and defensive mechanisms. Educational platform for learning real-world attack scenarios.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🏗️ CYBER RECON & DEFENCE TOOLKIT</strong><br>
+                    Flask-based modular framework simulating attack vectors and defensive mechanisms. Educational platform for learning real-world attack scenarios and security principles.</p>
                 </div>
             </div>
 
             <!-- 2025 -->
             <div class="timeline-item">
-                <div class="timeline-year">3️⃣ 2025 - Advanced Techniques & Optimization</div>
+                <div class="timeline-year">3️⃣ 2025 — ADVANCED TECHNIQUES & OPTIMIZATION</div>
                 <div class="timeline-content">
-                    <p style="margin-bottom: 1rem;"><strong>💳 Payment System VAPT</strong><br>
-                    Comprehensive security assessment of college fee payment system. Identified critical business logic flaws enabling unauthorized payment bypass.</p>
+                    <p style="margin-bottom: 1rem;"><strong>💳 PAYMENT SYSTEM VAPT</strong><br>
+                    Comprehensive security assessment of college fee payment system. Identified critical business logic flaws enabling unauthorized payment bypass and financial transaction manipulation.</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Vulnerability Analysis</summary>
-                        <p><strong>Flaws Identified:</strong> Transaction flow manipulation | Logical inconsistency exploitation | State management weaknesses | Validation bypass techniques<br><br>
-                        <strong>Attack Vector:</strong> Intercept transaction flow → Manipulate parameters → Exploit validation gaps → Complete unauthorized transactions<br><br>
-                        <strong>Impact:</strong> Critical vulnerabilities enabling financial loss and system compromise</p>
+                        <summary>Vulnerability Assessment</summary>
+                        <p><strong>Critical Flaws:</strong> Transaction flow manipulation | Logical inconsistency exploitation | State management weaknesses | Validation bypass techniques enabling unauthorized payments.<br><br>
+                        <strong>Attack Vector:</strong> Intercept legitimate transaction flow → Manipulate request parameters → Exploit validation gaps → Complete unauthorized transactions and financial fraud.<br><br>
+                        <strong>Business Impact:</strong> Critical vulnerabilities enabling direct financial loss and complete system compromise</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🚀 Data Scraper 2.0 (Requests-Based)</strong><br>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🚀 DATA SCRAPER 2.0 (REQUESTS-BASED)</strong><br>
                     85% speed increase | Processing: 8-10 seconds per user<br>
-                    Direct HTTP communication eliminating browser overhead</p>
+                    Direct HTTP communication eliminating browser overhead and rendering delays</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Architecture Details</summary>
-                        <p><strong>Technical Advantages:</strong><br>
-                        • Eliminates browser overhead and rendering delays<br>
-                        • Direct endpoint targeting bypasses unnecessary layers<br>
-                        • Efficient connection pooling and session management<br>
-                        • Better exception handling and logging<br><br>
-                        <strong>Performance:</strong> 8-10 sec/user | Significantly reduced memory | Increased parallelization efficiency</p>
+                        <summary>Architecture Evolution</summary>
+                        <p><strong>Technical Advantages:</strong> Eliminates browser overhead and rendering delays | Direct endpoint targeting bypasses unnecessary layers | Efficient connection pooling and session management | Better exception handling and logging.<br><br>
+                        <strong>Performance:</strong> 8-10 seconds/user | Significantly reduced memory consumption | Increased parallelization efficiency | Sustainable for large-scale operations</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔐 Data Scraper 2.1 (CSRF Exploitation)</strong><br>
-                    Automated password change without user interaction. Exploited missing CSRF protection for account takeover.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔐 DATA SCRAPER 2.1 (CSRF EXPLOITATION)</strong><br>
+                    Automated password change without user interaction. Exploited missing CSRF protection for direct account takeover and privilege escalation.</p>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔄 Data Scraper 2.2 (Advanced OSINT + Multithreading)</strong><br>
-                    Combined advanced reconnaissance with parallel processing. Achieved significant improvement in targeting effectiveness and processing speed for large-scale operations.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🔄 DATA SCRAPER 2.2 (ADVANCED OSINT + MULTITHREADING)</strong><br>
+                    Combined advanced reconnaissance with parallel processing. Achieved significant improvement in targeting effectiveness and processing speed for large-scale operations. 360+ targets/hour capacity.</p>
                 </div>
             </div>
 
             <!-- 2026 -->
             <div class="timeline-item">
-                <div class="timeline-year">4️⃣ 2026 - Enterprise Solutions & Law Enforcement</div>
+                <div class="timeline-year">4️⃣ 2026 — ENTERPRISE SOLUTIONS & LAW ENFORCEMENT</div>
                 <div class="timeline-content">
-                    <p style="margin-bottom: 1rem;"><strong>🔗 LinkSpy - Threat Intelligence Platform</strong><br>
-                    Visitor intelligence and threat monitoring with real-time tracking. Dynamic template generation for social-engineering. Cloudflare masking for security bypass.</p>
+                    <p style="margin-bottom: 1rem;"><strong>🔗 LINKSPY - THREAT INTELLIGENCE PLATFORM</strong><br>
+                    Advanced visitor intelligence and real-time threat monitoring. Dynamic template generation for social-engineering with Cloudflare masking for security bypass.</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Technical Architecture</summary>
-                        <p><strong>Components:</strong><br>
-                        • Template Engine: Generates convincing social-engineering documents<br>
-                        • Tracking System: Records visitor interactions and intelligence<br>
-                        • CDN Masking: Cloudflare edge infrastructure for endpoint obscuring<br>
-                        • Dashboard: Centralized campaign management<br><br>
-                        <strong>Security Bypass:</strong> High-reputation Cloudflare infrastructure makes requests appear legitimate to security scanning systems</p>
+                        <summary>Platform Architecture</summary>
+                        <p><strong>Core Components:</strong> Template Engine generating convincing social-engineering documents | Tracking System recording visitor interactions and intelligence | CDN Masking using Cloudflare edge infrastructure for endpoint obscuring | Centralized dashboard for campaign management.<br><br>
+                        <strong>Security Bypass:</strong> High-reputation Cloudflare infrastructure makes requests appear legitimate to automated security scanning systems</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🏛️ Cyber Citizen Hub (CVN)</strong><br>
-                    Centralized cybercrime reporting and investigation platform. React.js frontend, Flask backend, role-based access control, OTP verification, audit trails.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🏛️ CYBER CITIZEN HUB (CVN)</strong><br>
+                    Centralized cybercrime reporting and investigation platform. React.js frontend, Flask backend, role-based access control, OTP verification, comprehensive audit trails.</p>
                     
                     <details style="margin-top: 1rem;">
-                        <summary>Platform Details</summary>
-                        <p><strong>User Roles:</strong> Citizens (reporting) | Investigators (case management) | Administrators (oversight)<br><br>
-                        <strong>Features:</strong> Centralized incident database | Investigative dashboards | Secure OTP verification | Complete audit trails | Case tracking and collaboration<br><br>
-                        <strong>Security:</strong> RBAC | Secure authentication | Comprehensive audit logging | SQL injection prevention</p>
+                        <summary>Platform Features</summary>
+                        <p><strong>User Roles:</strong> Citizens (incident reporting) | Investigators (case management and evidence handling) | Administrators (system oversight and compliance)<br><br>
+                        <strong>Core Features:</strong> Centralized incident database | Investigative dashboards | Secure OTP verification | Complete audit trails | Case tracking and collaboration tools<br><br>
+                        <strong>Security:</strong> RBAC implementation | Secure authentication | Comprehensive audit logging | SQL injection prevention | Enterprise-grade encryption</p>
                     </details>
 
-                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🎰 Illegal Gaming Website Investigation</strong><br>
-                    <span style="color: var(--success); font-weight: bold;">1,500+ illegal websites taken down</span><br>
-                    Multi-state law enforcement operation with 50x efficiency improvement through infrastructure-focused enforcement.</p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 1rem;"><strong>🎰 ILLEGAL GAMING WEBSITE INVESTIGATION</strong><br>
+                    <span style="color: var(--success); font-weight: bold; font-size: 1.1rem;">1,500+ ILLEGAL WEBSITES TAKEN DOWN</span><br>
+                    Multi-state law enforcement operation achieving 50x efficiency improvement through infrastructure-focused enforcement approach.</p>
                     
                     <details style="margin-top: 1rem;">
                         <summary>Investigation Phases</summary>
-                        <p><strong>Phase 1 - Intelligence Gathering:</strong> Collected URLs, domain analysis, infrastructure identification<br><br>
-                        <strong>Phase 2 - Infrastructure Correlation:</strong> Discovered proxy/intermediary servers, identified multiple websites sharing infrastructure<br><br>
-                        <strong>Phase 3 - Root Infrastructure Mapping:</strong> Developed Python correlation tools, identified origin servers, mapped topology<br><br>
-                        <strong>Phase 4 - Targeted Enforcement:</strong> Focused on root infrastructure, eliminated backend servers, achieved 1,500+ takedowns<br><br>
+                        <p><strong>Phase 1 - Intelligence Gathering:</strong> Collected betting website URLs | Domain analysis | Infrastructure identification | Initial reconnaissance<br><br>
+                        <strong>Phase 2 - Infrastructure Correlation:</strong> Discovered proxy and intermediary servers | Identified multiple websites sharing backend infrastructure | Direct domain takedown proved ineffective<br><br>
+                        <strong>Phase 3 - Root Infrastructure Mapping:</strong> Developed Python correlation tools | Identified origin servers | Mapped complete infrastructure topology | Created relationship graphs<br><br>
+                        <strong>Phase 4 - Targeted Enforcement:</strong> Focused takedown on root infrastructure | Eliminated backend servers supporting entire website networks | Achieved 1,500+ simultaneous website takedowns<br><br>
                         <strong>Key Insight:</strong> Targeting root infrastructure instead of frontend domains multiplies enforcement effectiveness by 50x</p>
                     </details>
                 </div>
@@ -1314,44 +1461,44 @@
 
     <!-- Professional Impact -->
     <section class="container" id="impact">
-        <h2>💼 Professional Impact & Quantified Results</h2>
+        <h2>💼 PROFESSIONAL IMPACT & QUANTIFIED RESULTS</h2>
         
-        <h3>Major Achievements</h3>
+        <h3>MAJOR ACHIEVEMENTS</h3>
         <div class="impact-metrics">
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">1,500+</div>
-                <div class="metric-label">Websites Taken Down</div>
+                <div class="metric-label">WEBSITES TAKEN DOWN</div>
             </div>
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">85%</div>
-                <div class="metric-label">Speed Improvement</div>
+                <div class="metric-label">SPEED IMPROVEMENT</div>
             </div>
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">10,000+</div>
-                <div class="metric-label">User Records Processed</div>
+                <div class="metric-label">USER RECORDS PROCESSED</div>
             </div>
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">50x</div>
-                <div class="metric-label">Efficiency Gain</div>
+                <div class="metric-label">EFFICIENCY GAIN</div>
             </div>
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">360+</div>
-                <div class="metric-label">Targets/Hour Peak</div>
+                <div class="metric-label">TARGETS/HOUR PEAK</div>
             </div>
-            <div class="metric-card">
+            <div class="metric-card glow">
                 <div class="metric-value">6+</div>
-                <div class="metric-label">Production Platforms</div>
+                <div class="metric-label">PRODUCTION PLATFORMS</div>
             </div>
         </div>
 
-        <h3>Performance Optimization Timeline</h3>
+        <h3>PERFORMANCE OPTIMIZATION TIMELINE</h3>
         <table>
             <thead>
                 <tr>
-                    <th>Version</th>
-                    <th>Time/User</th>
-                    <th>Optimization</th>
-                    <th>Impact</th>
+                    <th>VERSION</th>
+                    <th>TIME/USER</th>
+                    <th>OPTIMIZATION</th>
+                    <th>IMPACT</th>
                 </tr>
             </thead>
             <tbody>
@@ -1382,154 +1529,153 @@
             </tbody>
         </table>
 
-        <h3>Law Enforcement Collaboration Impact</h3>
+        <h3>LAW ENFORCEMENT COLLABORATION IMPACT</h3>
         <div class="stats-box">
-            <strong>🎯 Operation Scale:</strong> Multi-state cybercrime investigation | <strong>Geographic Scope:</strong> Maharashtra, Karnataka, other states | <strong>Authority:</strong> Superintendent of Police collaboration | <strong>Prevention:</strong> Financial, psychological, and social harm prevented through large-scale enforcement
+            <strong>🎯 OPERATION SCALE:</strong> Multi-state cybercrime investigation | <strong>GEOGRAPHIC SCOPE:</strong> Maharashtra, Karnataka, and additional states | <strong>AUTHORITY:</strong> Superintendent of Police collaboration | <strong>PREVENTION:</strong> Significant financial, psychological, and social harm prevented through large-scale enforcement operations
         </div>
     </section>
 
     <!-- Core Insights Section -->
     <section class="container" id="insights">
-        <h2>💡 Key Security Principles & Insights</h2>
+        <h2>💡 CRITICAL SECURITY PRINCIPLES & INSIGHTS</h2>
         
-        <h3>Critical Security Findings</h3>
         <div class="insights-grid">
             <div class="insight-card">
-                <h4>1️⃣ Session Management is Critical</h4>
+                <h4>1️⃣ SESSION MANAGEMENT IS CRITICAL</h4>
                 <p>Weak session validation and insufficient rate limiting enable privilege escalation through account enumeration and session hijacking. Implement secure token expiration, HttpOnly/Secure flags, and SameSite attributes.</p>
             </div>
 
             <div class="insight-card">
-                <h4>2️⃣ Input Validation is Non-Negotiable</h4>
+                <h4>2️⃣ INPUT VALIDATION IS NON-NEGOTIABLE</h4>
                 <p>Insufficient input sanitization creates cascading vulnerabilities from SQL Injection to Database Access to Privilege Escalation. Use parameterized queries and whitelist-based validation at every layer.</p>
             </div>
 
             <div class="insight-card">
-                <h4>3️⃣ CSRF Protection Must Be Comprehensive</h4>
+                <h4>3️⃣ CSRF PROTECTION MUST BE COMPREHENSIVE</h4>
                 <p>Lack of CSRF tokens, origin verification, and SameSite attributes enable unauthorized state-changing operations. Every modification request requires unique, time-limited CSRF tokens validated server-side.</p>
             </div>
 
             <div class="insight-card">
-                <h4>4️⃣ Infrastructure Awareness Multiplies Impact</h4>
+                <h4>4️⃣ INFRASTRUCTURE AWARENESS MULTIPLIES IMPACT</h4>
                 <p>Understanding backend architecture enables targeting root causes rather than symptoms, multiplying enforcement effectiveness by 50x. Focus on infrastructure relationships for sustainable solutions.</p>
             </div>
 
             <div class="insight-card">
-                <h4>5️⃣ Authentication Design Flaws Are Pervasive</h4>
+                <h4>5️⃣ AUTHENTICATION DESIGN FLAWS ARE PERVASIVE</h4>
                 <p>Predictable credentials, missing rate limits, and weak binding mechanisms enable large-scale account compromise. Implement rate limiting, account lockouts, secure policies, and multi-factor authentication.</p>
             </div>
 
             <div class="insight-card">
-                <h4>6️⃣ Performance Optimization Requires Systematic Approach</h4>
-                <p>Identify bottlenecks through profiling, eliminate unnecessary layers, implement parallel processing. 85% improvements are achievable through systematic analysis and technology selection.</p>
+                <h4>6️⃣ PERFORMANCE REQUIRES SYSTEMATIC OPTIMIZATION</h4>
+                <p>Identify bottlenecks through profiling, eliminate unnecessary layers, implement parallel processing. 85% improvements achievable through systematic analysis and technology selection.</p>
             </div>
         </div>
     </section>
 
     <!-- Technologies -->
     <section class="container" id="technologies">
-        <h2>🛠️ Technologies & Expertise</h2>
+        <h2>🛠️ TECHNOLOGIES & EXPERTISE</h2>
         
-        <h3>Programming Languages</h3>
+        <h3>PROGRAMMING LANGUAGES</h3>
         <div class="tech-stack">
-            <span class="tech-badge">🐍 Python (Expert)</span>
-            <span class="tech-badge">⚙️ JavaScript (Intermediate)</span>
-            <span class="tech-badge">🗄️ SQL (Expert)</span>
-            <span class="tech-badge">🎨 HTML/CSS (Intermediate)</span>
-            <span class="tech-badge">🖥️ Bash/Shell (Intermediate)</span>
+            <span class="tech-badge">🐍 PYTHON (EXPERT)</span>
+            <span class="tech-badge">⚙️ JAVASCRIPT (INTERMEDIATE)</span>
+            <span class="tech-badge">🗄️ SQL (EXPERT)</span>
+            <span class="tech-badge">🎨 HTML/CSS (ADVANCED)</span>
+            <span class="tech-badge">🖥️ BASH/SHELL (INTERMEDIATE)</span>
         </div>
 
-        <h3>Web Scraping & Automation</h3>
+        <h3>WEB SCRAPING & AUTOMATION</h3>
         <div class="tech-stack">
-            <span class="tech-badge">🕸️ Selenium WebDriver</span>
-            <span class="tech-badge">🔗 Python Requests</span>
-            <span class="tech-badge">🎭 BeautifulSoup</span>
-            <span class="tech-badge">⚙️ Custom Correlation Engines</span>
-            <span class="tech-badge">🔄 Multithreading/Async</span>
+            <span class="tech-badge">🕸️ SELENIUM WEBDRIVER</span>
+            <span class="tech-badge">🔗 PYTHON REQUESTS</span>
+            <span class="tech-badge">🎭 BEAUTIFULSOUP</span>
+            <span class="tech-badge">⚙️ CUSTOM CORRELATION ENGINES</span>
+            <span class="tech-badge">🔄 MULTITHREADING/ASYNC</span>
         </div>
 
-        <h3>Backend & Frontend</h3>
+        <h3>BACKEND & FRONTEND</h3>
         <div class="tech-stack">
-            <span class="tech-badge">⚡ Flask</span>
-            <span class="tech-badge">⚛️ React.js</span>
+            <span class="tech-badge">⚡ FLASK</span>
+            <span class="tech-badge">⚛️ REACT.JS</span>
             <span class="tech-badge">🎨 HTML5/CSS3</span>
-            <span class="tech-badge">📝 RESTful APIs</span>
-            <span class="tech-badge">🔐 JWT Authentication</span>
+            <span class="tech-badge">📝 RESTFUL APIS</span>
+            <span class="tech-badge">🔐 JWT AUTHENTICATION</span>
         </div>
 
-        <h3>Databases & Cloud</h3>
+        <h3>DATABASES & CLOUD</h3>
         <div class="tech-stack">
-            <span class="tech-badge">💾 SQLite</span>
+            <span class="tech-badge">💾 SQLITE</span>
             <span class="tech-badge">☁️ AWS EC2</span>
             <span class="tech-badge">☁️ AWS S3</span>
             <span class="tech-badge">☁️ AWS RDS</span>
-            <span class="tech-badge">☁️ Cloudflare CDN</span>
+            <span class="tech-badge">☁️ CLOUDFLARE CDN</span>
         </div>
 
-        <h3>Security & Testing Tools</h3>
+        <h3>SECURITY & TESTING</h3>
         <div class="tech-stack">
-            <span class="tech-badge">🔍 Burp Suite</span>
-            <span class="tech-badge">🛡️ OWASP Tools</span>
-            <span class="tech-badge">📊 Wireshark</span>
-            <span class="tech-badge">🖧 Network Tools</span>
-            <span class="tech-badge">🧪 Custom Exploit Scripts</span>
+            <span class="tech-badge">🔍 BURP SUITE</span>
+            <span class="tech-badge">🛡️ OWASP TOOLS</span>
+            <span class="tech-badge">📊 WIRESHARK</span>
+            <span class="tech-badge">🖧 NETWORK TOOLS</span>
+            <span class="tech-badge">🧪 CUSTOM EXPLOITS</span>
         </div>
 
-        <h3>Expertise Domains</h3>
+        <h3>EXPERTISE DOMAINS</h3>
         <div class="tech-stack">
-            <span class="tech-badge">🔐 VAPT (Penetration Testing)</span>
-            <span class="tech-badge">🕵️ OSINT (Open Source Intelligence)</span>
-            <span class="tech-badge">🌐 Web App Security</span>
-            <span class="tech-badge">🔌 Network Security</span>
-            <span class="tech-badge">🤖 Automation & Scripting</span>
-            <span class="tech-badge">📊 Data Engineering</span>
-            <span class="tech-badge">🏛️ Full-Stack Development</span>
-            <span class="tech-badge">👮 Law Enforcement Support</span>
-            <span class="tech-badge">🎯 Infrastructure Analysis</span>
-            <span class="tech-badge">💼 Enterprise Solutions</span>
+            <span class="tech-badge">🔐 VAPT (PENETRATION TESTING)</span>
+            <span class="tech-badge">🕵️ OSINT (OPEN SOURCE INTELLIGENCE)</span>
+            <span class="tech-badge">🌐 WEB APP SECURITY</span>
+            <span class="tech-badge">🔌 NETWORK SECURITY</span>
+            <span class="tech-badge">🤖 AUTOMATION & SCRIPTING</span>
+            <span class="tech-badge">📊 DATA ENGINEERING</span>
+            <span class="tech-badge">🏛️ FULL-STACK DEVELOPMENT</span>
+            <span class="tech-badge">👮 LAW ENFORCEMENT SUPPORT</span>
+            <span class="tech-badge">🎯 INFRASTRUCTURE ANALYSIS</span>
+            <span class="tech-badge">💼 ENTERPRISE SOLUTIONS</span>
         </div>
 
-        <h3>Development Practices</h3>
+        <h3>DEVELOPMENT PRACTICES</h3>
         <div class="tech-stack">
-            <span class="tech-badge">🔄 Git Version Control</span>
-            <span class="tech-badge">🐳 Docker Containerization</span>
-            <span class="tech-badge">📦 Package Management</span>
-            <span class="tech-badge">🚀 CI/CD Pipelines</span>
-            <span class="tech-badge">🔒 Security-First Development</span>
+            <span class="tech-badge">🔄 GIT VERSION CONTROL</span>
+            <span class="tech-badge">🐳 DOCKER CONTAINERIZATION</span>
+            <span class="tech-badge">📦 PACKAGE MANAGEMENT</span>
+            <span class="tech-badge">🚀 CI/CD PIPELINES</span>
+            <span class="tech-badge">🔒 SECURITY-FIRST DEVELOPMENT</span>
         </div>
     </section>
 
     <!-- Disclaimer -->
     <section class="container">
         <div class="disclaimer">
-            <h4>⚖️ Legal Disclaimer & Responsible Disclosure</h4>
+            <h4>⚖️ LEGAL DISCLAIMER & RESPONSIBLE DISCLOSURE</h4>
             <p>All projects documented in this portfolio were conducted within <strong>authorized environments</strong> for educational, research, and legitimate security testing purposes only. Unauthorized access to computer systems is <strong>illegal and unethical</strong>.</p>
-            <p style="margin-top: 1rem;"><strong>Responsible Disclosure:</strong> Vulnerabilities discovered during authorized assessments are reported responsibly to affected organizations with adequate time for remediation before public disclosure.</p>
-            <p style="margin-top: 1rem;"><strong>Code of Ethics:</strong> All work adheres to standard cybersecurity ethics and professional conduct guidelines established by the cybersecurity community.</p>
+            <p style="margin-top: 1rem;"><strong>RESPONSIBLE DISCLOSURE:</strong> Vulnerabilities discovered during authorized assessments are reported responsibly to affected organizations with adequate time for remediation before any public disclosure.</p>
+            <p style="margin-top: 1rem;"><strong>CODE OF ETHICS:</strong> All work adheres to standard cybersecurity ethics and professional conduct guidelines established by the cybersecurity community and industry standards.</p>
         </div>
     </section>
 
     <!-- Contact/Footer -->
     <footer id="contact">
         <div class="footer-content">
-            <h3>🔗 Get In Touch</h3>
-            <p style="margin: 1rem 0; font-size: 1.05rem;">
-                <strong>Cybersecurity Researcher | Penetration Tester | Full-Stack Developer<br>
+            <h3>🔗 GET IN TOUCH</h3>
+            <p style="margin: 1.5rem 0; font-size: 1.1rem; font-weight: 300;">
+                <strong style="font-weight: 700;">Cybersecurity Researcher | Penetration Tester | Full-Stack Developer<br>
                 Threat Intelligence Specialist | Law Enforcement Collaborator</strong>
             </p>
             
             <div class="social-links">
-                <a href="mailto:rudrakshyadav816@gmail.com">📧 Email Me</a>
-                <a href="https://linkedin.com/in/rudraksh-yadav-340591230" target="_blank">💼 LinkedIn Profile</a>
-                <a href="https://github.com/CyberUV" target="_blank">🐙 GitHub Profile</a>
-                <a href="https://github.com/CyberUV/sec_portfolio" target="_blank">📁 Full Repository</a>
+                <a href="mailto:rudrakshyadav816@gmail.com">📧 EMAIL</a>
+                <a href="https://linkedin.com/in/rudraksh-yadav-340591230" target="_blank">💼 LINKEDIN</a>
+                <a href="https://github.com/CyberUV" target="_blank">🐙 GITHUB</a>
+                <a href="https://github.com/CyberUV/sec_portfolio" target="_blank">📁 REPOSITORY</a>
             </div>
 
-            <div style="margin-top: 2rem; border-top: 1px solid rgba(0, 217, 255, 0.2); padding-top: 2rem;">
-                <p style="font-size: 0.9rem; color: var(--text-light);">
-                    <strong>Rudraksh Yadav</strong> | cybersecurity professional<br>
-                    Last Updated: July 12, 2026 | © 2023-2026 Cybersecurity Research & Development Portfolio<br>
-                    📄 <a href="https://github.com/CyberUV/sec_portfolio" target="_blank">View Full Portfolio on GitHub</a> | MIT Licensed ✓
+            <div style="margin-top: 2.5rem; border-top: 2px solid rgba(0, 217, 255, 0.2); padding-top: 2rem;">
+                <p style="font-size: 0.95rem; color: var(--text-secondary); font-weight: 300; letter-spacing: 0.5px;">
+                    <strong style="color: var(--accent); font-weight: 700;">RUDRAKSH YADAV</strong> | CYBERSECURITY PROFESSIONAL<br>
+                    LAST UPDATED: JULY 12, 2026 | © 2023-2026 CYBERSECURITY RESEARCH & DEVELOPMENT PORTFOLIO<br>
+                    📄 <a href="https://github.com/CyberUV/sec_portfolio" target="_blank">VIEW FULL PORTFOLIO ON GITHUB</a> | MIT LICENSED ✓
                 </p>
             </div>
         </div>
@@ -1576,16 +1722,6 @@
                 }, 100);
             }
         }
-
-        // Add glow effect to metric cards on hover
-        document.querySelectorAll('.metric-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.classList.add('glow');
-            });
-            card.addEventListener('mouseleave', function() {
-                this.classList.remove('glow');
-            });
-        });
     </script>
 </body>
 </html>
