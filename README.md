@@ -28,7 +28,7 @@
   - [4️⃣ Internship Projects (2026)](#4️⃣-internship-projects-2026)
 - [💼 Professional Impact](#-professional-impact)
 - [🏗️ Project Architecture](#-project-architecture)
-- [🛠️ Technologies Used](#-technologies-used)
+- [🛠️ Technologies Used](#️-technologies-used)
 - [💡 Key Insights](#-key-insights)
 - [📊 Methodology](#-methodology)
 - [🎓 Conclusion](#-conclusion)
@@ -69,7 +69,8 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 
 ## ⭐ Core Competencies
 
-### 🔴 Red Team / Offensive Security
+<details>
+<summary><b>🔴 Red Team / Offensive Security</b></summary>
 
 - Vulnerability Assessment & Penetration Testing (VAPT)
 - Social Engineering & Phishing Infrastructure
@@ -80,7 +81,10 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - Post-Exploitation & Lateral Movement
 - Infrastructure Reconnaissance & Mapping
 
-### 🔵 Blue Team / Defense & Intelligence
+</details>
+
+<details>
+<summary><b>🔵 Blue Team / Defense & Intelligence</b></summary>
 
 - Cybercrime Investigation & Forensics
 - Threat Intelligence Platform Development
@@ -91,7 +95,10 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - Audit Trail & Logging Systems
 - Law Enforcement Collaboration Tools
 
-### 🟣 Development & Engineering
+</details>
+
+<details>
+<summary><b>🟣 Development & Engineering</b></summary>
 
 - Full-Stack Web Application Development
 - Database Design & Optimization
@@ -102,7 +109,10 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - API Development & Integration
 - Security-First Development Practices
 
-### 🟡 Intelligence & Analysis
+</details>
+
+<details>
+<summary><b>🟡 Intelligence & Analysis</b></summary>
 
 - OSINT Methodology Development
 - Data Correlation & Pattern Recognition
@@ -113,11 +123,14 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - Threat Intelligence Reporting
 - Large-Scale Operation Execution
 
+</details>
+
 ---
 
 ## 🚀 Key Highlights
 
-### 🔐 Security Testing Expertise
+<details>
+<summary><b>🔐 Security Testing Expertise</b></summary>
 
 - Vulnerability Assessment and Penetration Testing (VAPT) on multiple platforms
 - Authentication bypass techniques and privilege escalation methodologies
@@ -128,14 +141,16 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 
 **Impact**: Successfully identified critical payment system vulnerabilities and provided detailed remediation roadmaps to organizations
 
-### 🤖 Automation & Optimization
+</details>
+
+<details>
+<summary><b>🤖 Automation & Optimization</b></summary>
 
 - Evolved from Selenium-based browser automation to efficient HTTP-based scrapers
 - Implemented multithreading for large-scale parallel processing
-- Reduced processing time from **1 minute/user to 8-10 seconds/user** (85% improvement)
+- **Reduced processing time: 1 min/user → 8-10 sec/user (85% improvement)**
 - Built scalable reconnaissance frameworks handling 10,000+ targets
 - Developed custom correlation engines for infrastructure mapping
-- Optimized performance across multiple project iterations
 
 **Quantified Results**:
 - **60%** processing time reduction (Scraper 1.0 → 1.1)
@@ -143,7 +158,10 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - **1,500+** infrastructure targets processed efficiently
 - **10,000+** user records collected and structured
 
-### 🌐 Full-Stack Development
+</details>
+
+<details>
+<summary><b>🌐 Full-Stack Development</b></summary>
 
 - **Frontend**: React.js, HTML5, CSS3, responsive UI/UX design
 - **Backend**: Flask, Python, RESTful APIs, authentication systems
@@ -152,40 +170,22 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 - **DevOps**: Server configuration, deployment automation, monitoring
 - **Security**: CSRF protection, RBAC, OTP verification, audit logging
 
-**Enterprise Applications**:
-- Developed CVN (Cyber Citizen Hub) for multi-stakeholder incident management
-- Built LinkSpy threat intelligence platform with real-time tracking
-- Created investigative dashboards for law enforcement collaboration
-- Implemented role-based access for multi-tier security operations
+**Enterprise Applications**: CVN (Cyber Citizen Hub), LinkSpy platform, Investigative dashboards, Role-based security operations
 
-### 📊 Data Intelligence & Analysis
+</details>
 
-- Collected and processed **10,000+ user records** in early research projects
+<details>
+<summary><b>📊 Data Intelligence & Analysis</b></summary>
+
+- Collected and processed **10,000+ user records** in research projects
 - Infrastructure correlation and mapping across multiple domains
 - Contributed to takedown of **1,500+ illegal betting websites** through infrastructure analysis
 - Developed Python-based infrastructure correlation engines
 - Pattern analysis and behavioral intelligence gathering
-- Large-scale OSINT and data aggregation
 
-**Law Enforcement Impact**:
-- Multi-state cybercrime operation supporting police departments
-- Identified root infrastructure causing ineffective enforcement
-- **50x efficiency improvement** by targeting backend infrastructure vs. frontend domains
-- Ongoing collaboration with law enforcement agencies
+**Law Enforcement Impact**: Multi-state cybercrime operation, **50x efficiency improvement** via root infrastructure targeting, Ongoing collaboration with law enforcement agencies
 
-### 🎯 Large-Scale Operations
-
-- Managed operations affecting 1,500+ illegal websites simultaneously
-- Designed scalable systems supporting enterprise threat intelligence
-- Coordinated with multiple stakeholders including law enforcement
-- Developed infrastructure for handling massive parallel processing
-- Created investigative platforms supporting concurrent case management
-
-**Operational Scale**:
-- 1,500+ website takedowns in illegal betting investigation
-- Multi-state geographic scope
-- Real-time intelligence collection and correlation
-- Sustained operations supporting ongoing law enforcement efforts
+</details>
 
 ---
 
@@ -201,14 +201,18 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 | **Solution** | Python automation script for continuous session resets |
 | **Technique** | Rate-limit exploitation via session revalidation |
 | **Impact** | Extended internet access beyond data caps |
-| **Key Learning** | Session management, authentication flows, automation |
 
-**Technical Breakdown**:
-- Continuous monitoring of internet connectivity status
-- Automated re-authentication triggered upon limit detection
-- Active session management and reset mechanisms
-- Exploitation of insufficient rate-limit enforcement
-- Custom Python implementation using socket programming
+<details>
+<summary><b>🔍 Technical Breakdown</b></summary>
+
+The network infrastructure relied on session-based authentication with enforced data caps. Once the limit was exhausted, access depended on session validity. The exploit involved:
+
+- **Continuous Monitoring**: Script tracked internet connectivity status
+- **Automated Re-Authentication**: Triggered login attempts upon limit detection
+- **Session Reset**: Maintained active authenticated sessions
+- **Rate Limiting Weakness**: Exploited insufficient rate-limit enforcement
+
+</details>
 
 ---
 
@@ -220,9 +224,10 @@ This portfolio presents a **structured progression of cybersecurity projects** d
 | **Solution** | Penetration testing with privilege escalation to admin level |
 | **Vulnerabilities Found** | SQL Injection, Directory Traversal, Weak Input Sanitization |
 | **Result** | Direct backend database access achieved |
-| **Impact** | Identified critical authentication and authorization flaws |
 
-**Vulnerability Chain**:
+<details>
+<summary><b>🔍 Vulnerability Chain</b></summary>
+
 ```
 Weak Input Sanitization 
     ↓ 
@@ -241,6 +246,8 @@ Privilege Escalation
 Admin-Level Access
 ```
 
+</details>
+
 ---
 
 #### 🌑 Dark Web Exploration (Onion Routing)
@@ -250,9 +257,9 @@ Admin-Level Access
 | **Problem** | Understanding anonymous communication systems and infrastructure |
 | **Solution** | Study of darknet platforms and onion routing mechanisms |
 | **Technology** | Tor network, encrypted routing, multi-layer proxying |
-| **Key Concept** | Anonymity through decentralized node routing |
 
-**Onion Routing Mechanism**:
+<details>
+<summary><b>🔍 Onion Routing Mechanism</b></summary>
 
 Onion routing encrypts data in **multiple layers**, with each layer representing a different encryption level. The data packet travels through several nodes:
 
@@ -262,6 +269,8 @@ Onion routing encrypts data in **multiple layers**, with each layer representing
 4. **Key Benefit**: No single node knows both source and destination
 
 This architecture ensures anonymity by preventing any intermediate node from seeing the complete data path.
+
+</details>
 
 ---
 
@@ -274,7 +283,9 @@ This architecture ensures anonymity by preventing any intermediate node from see
 | **Techniques** | Deauthentication, MAC capture, session hijacking |
 | **Result** | Privilege escalation through identity spoofing |
 
-**Attack Flow**:
+<details>
+<summary><b>🔍 Attack Flow</b></summary>
+
 ```
 Identify Privileged Device
     ↓
@@ -289,7 +300,9 @@ Reuse Authenticated Session
 Inherit Elevated Privileges
 ```
 
-**Vulnerability Root Cause**: Network bound user privileges to MAC addresses instead of implementing secure, non-spoofable session validation mechanisms.
+**Vulnerability Root Cause**: The network bound user privileges to MAC addresses instead of implementing secure, non-spoofable session validation mechanisms.
+
+</details>
 
 ---
 
@@ -305,7 +318,10 @@ Inherit Elevated Privileges
 | **Architecture** | Browser automation + Database storage + Web search interface |
 | **Processing Time** | ~1 minute per user |
 
-**Implementation Details**:
+<details>
+<summary><b>🔍 Implementation Details</b></summary>
+
+**Components**:
 - Selenium WebDriver for automated browser interaction
 - Credential predictor leveraging weak authentication patterns
 - Data storage in structured SQLite database format
@@ -317,6 +333,8 @@ Inherit Elevated Privileges
 - Lack of CAPTCHA or sophisticated bot detection
 - Session handling vulnerabilities
 
+</details>
+
 ---
 
 #### ⚡ Data Scraper 1.1 (Optimized Scraper)
@@ -327,18 +345,22 @@ Inherit Elevated Privileges
 | **Solution** | Optimized extraction of essential fields via backend endpoints |
 | **Improvements** | Reduced requests from browser automation to ~4 per user |
 | **Speed Gain** | **60% reduction in processing time** |
-| **Accuracy** | Improved data mapping and field extraction |
 
-**Optimization Techniques**:
+<details>
+<summary><b>🔍 Optimization Techniques</b></summary>
+
+**Key Changes**:
 - Replaced full browser automation with direct HTTP API calls
 - Focused extraction on essential fields: ID, name, email
 - Eliminated redundant request cycles
 - Improved session management efficiency
 
 **Results**:
-- Requests per user: 10 → 4 (~60% reduction)
+- Requests per user: 10→4 (~60% reduction)
 - Processing time: 60s → 20s per user
 - System resource utilization: Significantly decreased
+
+</details>
 
 ---
 
@@ -349,9 +371,9 @@ Inherit Elevated Privileges
 | **Objective** | Develop structured approach for collecting relevant intelligence |
 | **Scope** | Publicly available data correlation and analysis |
 | **Sources** | Social platforms, open records, public databases |
-| **Methodology** | Multi-source correlation and pattern analysis |
 
-**OSINT Framework**:
+<details>
+<summary><b>🔍 OSINT Framework</b></summary>
 
 **Collection Phase**:
 - Extract digital footprints across multiple platforms
@@ -366,6 +388,8 @@ Inherit Elevated Privileges
 
 **Key Principle**: Small, seemingly insignificant data points become powerful when correlated and analyzed systematically.
 
+</details>
+
 ---
 
 #### 🏗️ Cyber Recon and Defence Toolkit (Flask-Based)
@@ -375,9 +399,9 @@ Inherit Elevated Privileges
 | **Framework** | Flask (Python web framework) |
 | **Architecture** | Modular component design |
 | **Purpose** | Simulate cybersecurity scenarios and attack techniques |
-| **Use Case** | Educational exposure to real-world attack vectors |
 
-**Architecture Overview**:
+<details>
+<summary><b>🔍 Architecture Overview</b></summary>
 
 **Modular Components**:
 - Each module simulates specific attack vectors
@@ -392,6 +416,8 @@ Inherit Elevated Privileges
 
 **Educational Value**: Helps learners understand attacker behavior, system vulnerabilities, and defensive strategies in a controlled, safe environment.
 
+</details>
+
 ---
 
 ### 3️⃣ 3rd Year Projects (2025)
@@ -404,9 +430,9 @@ Inherit Elevated Privileges
 | **Objective** | Validate reports of payment bypass vulnerabilities |
 | **Methodology** | Comprehensive VAPT engagement |
 | **Vulnerabilities** | Business logic flaws, input validation issues |
-| **Deliverable** | Detailed documentation with proof-of-concept |
 
-**Vulnerability Analysis**:
+<details>
+<summary><b>🔍 Vulnerability Analysis</b></summary>
 
 **Business Logic Flaws Identified**:
 - Transaction flow manipulation
@@ -422,6 +448,8 @@ Inherit Elevated Privileges
 
 **Impact**: Critical vulnerabilities enabling unauthorized payment bypass and potential financial loss.
 
+</details>
+
 ---
 
 #### 🚀 Data Scraper 2.0 (Requests-Based)
@@ -432,9 +460,11 @@ Inherit Elevated Privileges
 | **Solution** | Direct HTTP communication using Python requests module |
 | **Processing Time** | **8-10 seconds per user** (vs. 60s previously) |
 | **Improvement** | **85% speed increase** over Selenium approach |
-| **Architecture** | Direct API endpoint communication |
 
-**Technical Advantages**:
+<details>
+<summary><b>🔍 Technical Advantages</b></summary>
+
+**Why HTTP-Based Is Superior**:
 - Eliminates browser overhead and rendering delays
 - Direct endpoint targeting bypasses unnecessary layers
 - Efficient connection pooling and session management
@@ -447,6 +477,8 @@ Inherit Elevated Privileges
 - Memory footprint: Significantly reduced
 - Parallelization efficiency: Increased with multithreading
 
+</details>
+
 ---
 
 #### 🔐 Data Scraper 2.1 (CSRF Exploitation)
@@ -458,7 +490,8 @@ Inherit Elevated Privileges
 | **Vulnerability** | Missing CSRF (Cross-Site Request Forgery) protection |
 | **Impact** | Unauthorized account takeover capability |
 
-**CSRF Exploitation Mechanism**:
+<details>
+<summary><b>🔍 CSRF Exploitation Mechanism</b></summary>
 
 **Vulnerability Requirements**:
 - Authenticated session without CSRF tokens
@@ -475,6 +508,8 @@ Inherit Elevated Privileges
 
 **Security Implication**: Demonstrated critical weakness in application's state-changing operation protection.
 
+</details>
+
 ---
 
 #### 🔄 Data Scraper 2.2 (Advanced Recon + Multithreading)
@@ -486,7 +521,8 @@ Inherit Elevated Privileges
 | **Techniques** | Active/passive OSINT + parallel processing |
 | **Scalability** | Efficient large-scale account enumeration |
 
-**Advanced Methodology**:
+<details>
+<summary><b>🔍 Advanced Methodology</b></summary>
 
 **Reconnaissance Enhancement**:
 - Active scanning for accessible accounts
@@ -502,6 +538,8 @@ Inherit Elevated Privileges
 
 **Performance Impact**: Significant improvement in targeting effectiveness and processing speed for large-scale operations.
 
+</details>
+
 ---
 
 #### 📈 Data Scraper 3.0
@@ -509,7 +547,7 @@ Inherit Elevated Privileges
 | Aspect | Details |
 |--------|---------|
 | **Status** | Advanced evolution of data collection framework |
-| **Details** | Latest-generation framework with advanced techniques |
+| **Details** | *Project documentation in progress* |
 
 ---
 
@@ -523,9 +561,9 @@ Inherit Elevated Privileges
 | **Solution** | Dynamic generation of convincing social-engineering templates mimicking trusted services |
 | **Architecture** | Python tracking engine + AWS hosting + Cloudflare proxying |
 | **Management** | Centralized Flask dashboard |
-| **Objective** | Ensure target engagement without detection |
 
-**Technical Architecture**:
+<details>
+<summary><b>🔍 Technical Architecture</b></summary>
 
 ```
 User Creates Campaign
@@ -553,6 +591,8 @@ Intelligence Collection
 
 **Security Bypass Mechanism**: By hosting behind high-reputation Cloudflare infrastructure, requests appear legitimate to security scanning systems.
 
+</details>
+
 ---
 
 #### 🏛️ Cyber Citizen Hub (CVN) – Cybercrime Reporting & Investigation Platform
@@ -564,9 +604,9 @@ Intelligence Collection
 | **Frontend** | React.js with modern UI/UX |
 | **Backend** | Flask with SQLite database |
 | **Features** | Role-based access, investigative dashboards, OTP verification, audit trails |
-| **Threat Coverage** | Phishing, financial fraud, identity theft, malware distribution |
 
-**Platform Architecture**:
+<details>
+<summary><b>🔍 Platform Architecture</b></summary>
 
 **User Roles**:
 - **Citizens**: Report cyber incidents
@@ -584,6 +624,8 @@ Intelligence Collection
 
 **Security Features**: Role-based access control, secure authentication, audit logging
 
+</details>
+
 ---
 
 #### 🎰 Investigation of Unethical Gaming Websites
@@ -594,9 +636,9 @@ Intelligence Collection
 | **Scale** | **1,500+ illegal betting websites** taken down |
 | **Authority** | Law enforcement collaboration (Superintendent of Police) |
 | **Impact** | Prevention of financial, psychological, and social harm |
-| **Duration** | Ongoing investigation and enforcement |
 
-**Investigation Methodology**:
+<details>
+<summary><b>🔍 Investigation Methodology</b></summary>
 
 **Phase 1: Intelligence Gathering**
 - Collected betting website URLs
@@ -628,6 +670,8 @@ Intelligence Collection
 
 **Key Insight**: Understanding backend architecture and infrastructure relationships enables exponentially more effective enforcement at scale.
 
+</details>
+
 ---
 
 ## 💼 Professional Impact
@@ -642,7 +686,7 @@ Intelligence Collection
 | **Efficiency** | 50x improvement in enforcement effectiveness |
 | **Processing** | 360+ targets per hour at peak capacity |
 | **Optimization** | 60% reduction in processing overhead |
-| **Infrastructure** | 1,500+ domains mapped to root servers |
+| **Infrastructure** | 1,500+ domains mapped to 20-50 backend servers |
 | **Platforms Built** | 6+ production platforms for security operations |
 
 ---
@@ -772,6 +816,32 @@ graph LR
 
 The Vulnerability Assessment and Penetration Testing approach follows this structured methodology:
 
+<details>
+<summary><b>📋 Complete VAPT Workflow</b></summary>
+
+```mermaid
+graph TD
+    A["Reconnaissance"] --> B["Scanning & Enumeration"]
+    B --> C["Vulnerability Analysis"]
+    C --> D["Exploitation"]
+    D --> E["Post-Exploitation"]
+    E --> F["Reporting & Remediation"]
+    
+    A --> A1["Passive Information Gathering"]
+    A --> A2["Active Scanning"]
+    B --> B1["Port Scanning"]
+    B --> B2["Service Enumeration"]
+    C --> C1["Vulnerability Mapping"]
+    C --> C2["Risk Classification"]
+    D --> D1["Proof of Concept"]
+    D --> D2["Impact Assessment"]
+    E --> E1["Privilege Escalation"]
+    E --> E2["Data Extraction"]
+    F --> F1["Executive Summary"]
+    F --> F2["Detailed Findings"]
+    F --> F3["Remediation Roadmap"]
+```
+
 **Phases**:
 
 1. **Reconnaissance**: Gather information about the target system
@@ -780,6 +850,8 @@ The Vulnerability Assessment and Penetration Testing approach follows this struc
 4. **Exploitation**: Validate vulnerabilities with proof-of-concept
 5. **Post-Exploitation**: Assess impact and lateral movement
 6. **Reporting**: Document findings with remediation guidance
+
+</details>
 
 ### Data Collection & Analysis
 
@@ -793,7 +865,7 @@ The Vulnerability Assessment and Penetration Testing approach follows this struc
 
 ## 🎓 Conclusion
 
-This portfolio represents **three years of continuous learning and practical cybersecurity research**, evolving from foundational network exploitation concepts to enterprise-level security solutions. The progression demonstrates systematic skill development, performance optimization expertise, and the ability to operate at scale.
+This portfolio represents **three years of continuous learning and practical cybersecurity research**, evolving from foundational network exploitation concepts to enterprise-level security solutions and law enforcement support. The progression demonstrates systematic skill development, performance optimization expertise, and the ability to operate at scale.
 
 ### Key Takeaways
 
